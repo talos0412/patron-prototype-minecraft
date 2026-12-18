@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patrón Prototype — Spawner de Zombies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior estilo menú Minecraft -->
+    <header class="mc-panel topbar">
+      <div class="brand">
+        <span class="brand-tag">PATRÓN CREACIONAL</span>
+        <h1>Patrón Prototype <span class="muted">/ Spawner de Zombies</span></h1>
+      </div>
+
+      <div class="controls-bar">
+        <div class="mode-toggle" role="group" aria-label="Modo de clonación">
+          <button
+            type="button"
+            id="btn-modo-profunda"
+            class="mc-btn mode-btn active"
+            data-mode="deep"
+          >
+            <span class="pixel-sq sq-green"></span>
+            Copia Profunda (Deep Copy)
+          </button>
+          <button
+            type="button"
+            id="btn-modo-superficial"
+            class="mc-btn mode-btn"
+            data-mode="shallow"
+          >
+            <span class="pixel-sq sq-red"></span>
+            Copia Superficial (Shallow Copy)
+          </button>
+        </div>
+
+        <button type="button" id="btn-clonar" class="mc-btn btn-clone">
+          Clonar Zombie (<code>clonar()</code>)
+        </button>
+
+        <button type="button" id="btn-reiniciar" class="mc-btn btn-reset">
+          Reiniciar
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal -->
+    <main class="dashboard-grid">
+      <!-- Panel Izquierdo: Inventario del Zombie Original -->
+      <section class="mc-panel panel-prototype" aria-labelledby="titulo-prototipo">
+        <div class="panel-header">
+          <h2 id="titulo-prototipo">Prototipo Original</h2>
+          <span class="memory-pill">
+            <span class="pixel-sq sq-cyan"></span>
+            Objeto en memoria
+          </span>
+        </div>
+
+        <div id="prototype-card" class="mc-card prototype-card">
+          <!-- Renderizado dinámicamente desde app.js -->
+        </div>
+
+        <div id="shared-alert" class="shared-alert hidden" role="alert">
+          ¡Referencia compartida! Se modificó el Zombie original.
+        </div>
+
+        <div class="mc-slot-box pattern-legend">
+          <h3>Roles del Patrón</h3>
+          <ul>
+            <li><code>Prototipo</code>: interfaz base con <code>clonar()</code></li>
+            <li><code>Enemigo</code>: prototipo concreto (Zombie)</li>
+            <li><code>Cliente</code>: invoca <code>clonar()</code> sin <code>new</code></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Panel Derecho: Zona de Clones -->
+      <section class="mc-panel panel-clones" aria-labelledby="titulo-clones">
+        <div class="panel-header">
+          <div class="clones-title-group">
+            <h2 id="titulo-clones">Zona de Clones (Mobs)</h2>
+            <span id="clones-count" class="count-badge">0 clones</span>
+          </div>
+          <span id="active-mode-hint" class="mode-hint mode-hint-deep">
+            Modo: Copia Profunda (inventario independiente)
+          </span>
+        </div>
+
+        <div id="clones-container" class="clones-grid">
+          <div id="empty-state" class="mc-slot-box empty-state">
+            <p>El spawner está vacío.</p>
+            <span>Pulsa <strong>Clonar Zombie (clonar())</strong> para generar un mob.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Consola Inferior estilo Chat de Minecraft -->
+    <section class="mc-chat-panel" aria-labelledby="titulo-consola">
+      <div class="chat-header">
+        <h2 id="titulo-consola">Chat del Servidor (Cliente &rarr; Memoria)</h2>
+        <button type="button" id="btn-limpiar-consola" class="mc-btn btn-small">
+          Limpiar chat
+        </button>
+      </div>
+      <div id="console-log" class="console-log" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

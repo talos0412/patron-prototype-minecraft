@@ -1,0 +1,713 @@
+:root {
+  --mc-panel: #C6C6C6;
+  --mc-panel-dark: #A0A0A0;
+  --mc-slot: #8B8B8B;
+  --mc-slot-hover: #9E9E9E;
+  --mc-bevel-light: #FFFFFF;
+  --mc-bevel-dark: #555555;
+  --mc-slot-dark: #373737;
+  --mc-text-dark: #222222;
+  --mc-text-muted: #404040;
+  --mc-btn: #7A7A7A;
+  --mc-btn-green: #3C8527;
+  --mc-btn-green-hover: #5B8731;
+  --mc-btn-red: #AA0000;
+  --mc-btn-red-hover: #CC2222;
+  --font-title: "Silkscreen", monospace;
+  --font-body: "VT323", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
+
+body {
+  /* Textura pixelada oscura tipo pizarra profunda (Deepslate) */
+  background-color: #1A1B20;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%231e2026'/%3E%3Crect x='0' y='0' width='4' height='2' fill='%23262930'/%3E%3Crect x='6' y='2' width='6' height='2' fill='%2316181d'/%3E%3Crect x='2' y='5' width='5' height='3' fill='%2324272e'/%3E%3Crect x='10' y='6' width='4' height='2' fill='%232b2f38'/%3E%3Crect x='1' y='10' width='6' height='2' fill='%2317191f'/%3E%3Crect x='9' y='11' width='5' height='3' fill='%23252830'/%3E%3Crect x='4' y='14' width='4' height='2' fill='%232b2f38'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  image-rendering: pixelated;
+  color: var(--mc-text-dark);
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.25;
+  min-height: 100vh;
+}
+
+code {
+  font-family: var(--font-body);
+  font-size: 20px;
+  background: #373737;
+  color: #55FF55;
+  padding: 0 5px;
+  border: 1px solid #000000;
+}
+
+.app-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* === PANELES CLÁSICOS DE INVENTARIO MINECRAFT === */
+.mc-panel {
+  background-color: var(--mc-panel);
+  border-top: 4px solid var(--mc-bevel-light);
+  border-left: 4px solid var(--mc-bevel-light);
+  border-bottom: 4px solid var(--mc-bevel-dark);
+  border-right: 4px solid var(--mc-bevel-dark);
+  outline: 2px solid #000000;
+  padding: 16px;
+}
+
+.mc-card {
+  background-color: #B4B4B4;
+  border-top: 3px solid var(--mc-bevel-light);
+  border-left: 3px solid var(--mc-bevel-light);
+  border-bottom: 3px solid var(--mc-bevel-dark);
+  border-right: 3px solid var(--mc-bevel-dark);
+  outline: 2px solid #000000;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mc-slot-box {
+  background-color: var(--mc-slot);
+  border-top: 3px solid var(--mc-slot-dark);
+  border-left: 3px solid var(--mc-slot-dark);
+  border-bottom: 3px solid var(--mc-bevel-light);
+  border-right: 3px solid var(--mc-bevel-light);
+  padding: 10px 12px;
+}
+
+/* === TOPBAR === */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand-tag {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: #3C8527;
+  border-top: 2px solid #6BCB4B;
+  border-left: 2px solid #6BCB4B;
+  border-bottom: 2px solid #225314;
+  border-right: 2px solid #225314;
+  outline: 2px solid #000000;
+  text-shadow: 2px 2px 0 #000000;
+  padding: 3px 8px;
+  margin-bottom: 6px;
+}
+
+.brand h1 {
+  font-family: var(--font-title);
+  font-size: 19px;
+  color: var(--mc-text-dark);
+  line-height: 1.3;
+}
+
+.brand h1 .muted {
+  color: #4D4D4D;
+  font-weight: 400;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* === BOTONES ESTILO MENÚ MINECRAFT === */
+.mc-btn {
+  font-family: var(--font-title);
+  font-size: 12px;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #000000;
+  background-color: var(--mc-btn);
+  border-top: 3px solid #A8A8A8;
+  border-left: 3px solid #A8A8A8;
+  border-bottom: 3px solid #484848;
+  border-right: 3px solid #484848;
+  outline: 2px solid #000000;
+  padding: 9px 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  user-select: none;
+}
+
+.mc-btn:hover {
+  background-color: #5B8731;
+  border-top-color: #82B94A;
+  border-left-color: #82B94A;
+  border-bottom-color: #36521B;
+  border-right-color: #36521B;
+}
+
+.mc-btn:active {
+  border-top-color: #484848;
+  border-left-color: #484848;
+  border-bottom-color: #A8A8A8;
+  border-right-color: #A8A8A8;
+  transform: translate(1px, 1px);
+}
+
+.mode-toggle {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.mode-btn.active[data-mode="deep"] {
+  background-color: var(--mc-btn-green);
+  border-top-color: #6BCB4B;
+  border-left-color: #6BCB4B;
+  border-bottom-color: #225314;
+  border-right-color: #225314;
+}
+
+.mode-btn.active[data-mode="shallow"] {
+  background-color: #C2410C;
+  border-top-color: #FB923C;
+  border-left-color: #FB923C;
+  border-bottom-color: #7C2D12;
+  border-right-color: #7C2D12;
+}
+
+.btn-clone {
+  background-color: var(--mc-btn-green);
+  border-top-color: #6BCB4B;
+  border-left-color: #6BCB4B;
+  border-bottom-color: #225314;
+  border-right-color: #225314;
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+.btn-clone:hover {
+  background-color: var(--mc-btn-green-hover);
+}
+
+.btn-clone code {
+  background: rgba(0, 0, 0, 0.45);
+  color: #FFFF55;
+  border: none;
+  font-size: 18px;
+}
+
+.btn-small {
+  font-size: 11px;
+  padding: 5px 10px;
+}
+
+.pixel-sq {
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  border: 1px solid #000000;
+  flex-shrink: 0;
+}
+
+.sq-green { background: #55FF55; }
+.sq-red { background: #FF5555; }
+.sq-cyan { background: #55FFFF; }
+
+/* === GRID PRINCIPAL === */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.panel-header h2 {
+  font-family: var(--font-title);
+  font-size: 15px;
+  color: var(--mc-text-dark);
+}
+
+.memory-pill {
+  font-family: var(--font-title);
+  font-size: 10px;
+  color: #FFFFFF;
+  background: #373737;
+  border: 2px solid #000000;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* === TARJETAS DE ZOMBIE === */
+.enemy-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.enemy-avatar {
+  width: 64px;
+  height: 64px;
+  background-color: var(--mc-slot);
+  border-top: 3px solid var(--mc-slot-dark);
+  border-left: 3px solid var(--mc-slot-dark);
+  border-bottom: 3px solid var(--mc-bevel-light);
+  border-right: 3px solid var(--mc-bevel-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.enemy-avatar img.zombie-face-img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.flash-shared .zombie-face-img {
+  filter: sepia(1) saturate(5) hue-rotate(-50deg) brightness(0.95);
+}
+
+.enemy-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.enemy-id {
+  font-size: 18px;
+  color: #444444;
+  font-weight: 700;
+}
+
+.enemy-name {
+  font-family: var(--font-title);
+  font-size: 16px;
+  color: #111111;
+}
+
+.enemy-type {
+  font-size: 20px;
+  color: #2D5A1E;
+  font-weight: 700;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  font-family: var(--font-title);
+  font-size: 10px;
+  padding: 4px 7px;
+  border: 2px solid #000000;
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 #000000;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-deep {
+  background-color: #3C8527;
+}
+
+.badge-shallow {
+  background-color: #AA0000;
+}
+
+.badge-ref {
+  font-family: var(--font-body);
+  font-size: 19px;
+  background-color: #373737;
+  color: #FFAA00;
+  text-shadow: none;
+  padding: 1px 8px;
+}
+
+/* === STATS === */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.stat-box {
+  background-color: var(--mc-slot);
+  border-top: 3px solid var(--mc-slot-dark);
+  border-left: 3px solid var(--mc-slot-dark);
+  border-bottom: 3px solid var(--mc-bevel-light);
+  border-right: 3px solid var(--mc-bevel-light);
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 20px;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.stat-value {
+  font-family: var(--font-title);
+  font-size: 14px;
+  color: #FFFF55;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.hp-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-mini {
+  font-family: var(--font-title);
+  font-size: 12px;
+  width: 24px;
+  height: 24px;
+  background-color: var(--mc-btn);
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 #000000;
+  border-top: 2px solid #A8A8A8;
+  border-left: 2px solid #A8A8A8;
+  border-bottom: 2px solid #484848;
+  border-right: 2px solid #484848;
+  outline: 1px solid #000000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-mini:hover {
+  background-color: #5B8731;
+}
+
+/* === INVENTARIO / EQUIPAMIENTO === */
+.weapons-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.weapons-header {
+  font-size: 20px;
+  color: #222222;
+  font-weight: 700;
+}
+
+.weapons-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background-color: #707070;
+  border-top: 3px solid var(--mc-slot-dark);
+  border-left: 3px solid var(--mc-slot-dark);
+  border-bottom: 3px solid var(--mc-bevel-light);
+  border-right: 3px solid var(--mc-bevel-light);
+  padding: 8px;
+}
+
+.weapon-chip {
+  font-size: 19px;
+  background-color: var(--mc-slot);
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #000000;
+  border-top: 2px solid var(--mc-slot-dark);
+  border-left: 2px solid var(--mc-slot-dark);
+  border-bottom: 2px solid var(--mc-bevel-light);
+  border-right: 2px solid var(--mc-bevel-light);
+  padding: 2px 8px;
+}
+
+.weapon-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 2px solid #888888;
+}
+
+.quick-weapons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-weapon {
+  font-family: var(--font-body);
+  font-size: 19px;
+  background-color: var(--mc-btn);
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 #000000;
+  border-top: 2px solid #A8A8A8;
+  border-left: 2px solid #A8A8A8;
+  border-bottom: 2px solid #484848;
+  border-right: 2px solid #484848;
+  outline: 1px solid #000000;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.btn-weapon:hover {
+  background-color: #5B8731;
+}
+
+.custom-weapon-form {
+  display: flex;
+  gap: 6px;
+}
+
+.custom-weapon-input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  background-color: #202020;
+  color: #FFFFFF;
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+  border-bottom: 2px solid #A8A8A8;
+  border-right: 2px solid #A8A8A8;
+  padding: 2px 8px;
+}
+
+.custom-weapon-input:focus {
+  outline: 2px solid #55FF55;
+}
+
+/* === ALERTA DE REFERENCIA COMPARTIDA === */
+.shared-alert {
+  margin-top: 12px;
+  background-color: #AA0000;
+  border: 3px solid #FF5555;
+  outline: 2px solid #000000;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #000000;
+  padding: 8px 12px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Destello rojo tipo daño de Mob en Minecraft */
+.flash-shared {
+  animation: mobDamage 0.9s steps(3, end);
+}
+
+.flash-shared .enemy-avatar {
+  background-color: #CC2222;
+}
+
+.pattern-legend {
+  margin-top: 14px;
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.pattern-legend h3 {
+  font-family: var(--font-title);
+  font-size: 12px;
+  color: #FFFF55;
+  margin-bottom: 6px;
+}
+
+.pattern-legend ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 20px;
+}
+
+/* === ZONA DE CLONES === */
+.clones-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.count-badge {
+  font-family: var(--font-title);
+  font-size: 11px;
+  background: #373737;
+  color: #FFFFFF;
+  border: 2px solid #000000;
+  padding: 3px 8px;
+}
+
+.mode-hint {
+  font-size: 20px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border: 2px solid #000000;
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.mode-hint-deep {
+  background-color: #3C8527;
+}
+
+.mode-hint-shallow {
+  background-color: #C2410C;
+}
+
+.clones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 14px;
+  min-height: 260px;
+  align-content: start;
+}
+
+.clone-card {
+  animation: popPixel 0.18s steps(3, end);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 46px 16px;
+  text-align: center;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.empty-state p {
+  font-family: var(--font-title);
+  font-size: 15px;
+  color: #FFFF55;
+  margin-bottom: 6px;
+}
+
+/* === CONSOLA ESTILO CHAT DE MINECRAFT === */
+.mc-chat-panel {
+  background-color: rgba(0, 0, 0, 0.78);
+  border: 3px solid #373737;
+  outline: 2px solid #000000;
+  padding: 12px 14px;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.chat-header h2 {
+  font-family: var(--font-title);
+  font-size: 13px;
+  color: #AAAAAA;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.console-log {
+  font-family: var(--font-body);
+  font-size: 21px;
+  height: 170px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 6px;
+}
+
+.log-line {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.log-time {
+  color: #777777;
+  flex-shrink: 0;
+}
+
+.log-prefix-spawner { color: #55FF55; font-weight: 700; }
+.log-prefix-memoria { color: #FFAA00; font-weight: 700; }
+.log-prefix-alerta { color: #FF5555; font-weight: 700; }
+
+.log-info { color: #FFFFFF; }
+.log-deep { color: #AAFFAA; }
+.log-warn { color: #FFDD88; }
+.log-alert { color: #FF8888; }
+
+@keyframes popPixel {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mobDamage {
+  0% {
+    background-color: #CC3333;
+    outline: 3px solid #FF5555;
+  }
+  50% {
+    background-color: #B4B4B4;
+    outline: 2px solid #000000;
+  }
+  75% {
+    background-color: #CC3333;
+    outline: 3px solid #FF5555;
+  }
+  100% {
+    background-color: #B4B4B4;
+    outline: 2px solid #000000;
+  }
+}
+
+@media (max-width: 980px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
